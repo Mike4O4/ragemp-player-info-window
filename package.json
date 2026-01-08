@@ -1,0 +1,27 @@
+{
+  "name": "ragemp-player-info-window",
+  "version": "1.0.0",
+  "description": "RageMPPlayer Info Window",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "build:cef": "cd react-app/cef && npm run build",
+    "build:watch": "tsc -w",
+    "clean": "rimraf dist",
+    "start": "npm run build && node .",
+    "dev": "npm run build && npm run build:cef && start ragemp-server.exe"
+  },
+  "keywords": [
+    "ragemp",
+    "typescript",
+    "gta"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@ragempcommunity/types-client": "^2.1.9",
+    "@types/node": "^20.11.5",
+    "rimraf": "^5.0.5",
+    "typescript": "^5.3.3"
+  }
+}
