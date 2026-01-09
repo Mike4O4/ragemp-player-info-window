@@ -45,11 +45,6 @@ function isUINullCheck() {
 // Bind F6 key to toggle UI
 mp.keys.bind(0x75, true, toggleUI);
 // Handle UI events
-mp.events.add("ui:copyPos", () => {
-    const pos = mp.players.local.position;
-    const posString = `{ x: ${pos.x.toFixed(2)}, y: ${pos.y.toFixed(2)}, z: ${pos.z.toFixed(2)} }`;
-    mp.gui.chat.push(`Position: ${posString}`);
-});
 mp.events.add("ui:toggleMarker", (show) => {
     if (show) {
         if (!playerMarker) {
@@ -69,6 +64,13 @@ mp.events.add("ui:toggleMarker", (show) => {
             mp.events.remove("render", updateMarkerPosition);
         }
     }
+});
+mp.events.add("ui:postPosition", () => {
+    const pos = mp.players.local.position;
+    const posString = `{ x: ${pos.x.toFixed(2)}, y: ${pos.y.toFixed(2)}, z: ${pos.z.toFixed(2)} }`;
+    mp.gui.chat.activate(true);
+    mp.gui.chat.push(`Position: ${posString}`);
+    mp.gui.chat.activate(false);
 });
 function updateMarkerPosition() {
     if (playerMarker) {

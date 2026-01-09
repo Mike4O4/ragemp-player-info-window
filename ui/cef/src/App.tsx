@@ -38,18 +38,7 @@ function App() {
 
   const handlePostPosition = () => {
     if (typeof mp !== "undefined") {
-      const pos = (mp as any).players.local.position;
-      const posString = `{ x: ${pos.x.toFixed(2)}, y: ${pos.y.toFixed(
-        2
-      )}, z: ${pos.z.toFixed(2)} }`;
-      (mp as any).gui.chat.push(`Position: ${posString}`);
-    } else {
-      const pos = playerData?.position;
-      if (pos) {
-        const posString = `{ x: ${pos.x}, y: ${pos.y}, z: ${pos.z} }`;
-        console.log("Position posted:", posString);
-        alert(`Position posted: ${posString}`);
-      }
+      (mp as any).trigger("ui:postPosition");
     }
   };
 

@@ -72,6 +72,16 @@ mp.events.add("ui:toggleMarker", (show: boolean) => {
   }
 });
 
+mp.events.add("ui:postPosition", () => {
+  const pos = mp.players.local.position;
+  const posString = `{ x: ${pos.x.toFixed(2)}, y: ${pos.y.toFixed(
+    2
+  )}, z: ${pos.z.toFixed(2)} }`;
+  mp.gui.chat.activate(true);
+  mp.gui.chat.push(`Position: ${posString}`);
+  mp.gui.chat.activate(false);
+});
+
 function updateMarkerPosition() {
   if (playerMarker) {
     playerMarker.position = mp.players.local.position;
